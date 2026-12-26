@@ -1,108 +1,109 @@
-# Производственный процесс 0xExqui.OS 4.5
+# A production process for solo development with 2 independent models
 
-**Процесс — тоже часть продукта.** Я разрабатываю 0xExqui.OS с AI-агентами и использую этот процесс, чтобы доводить идеи до проверенного результата: от решения о границах до выпуска и разбора ошибок. Это правила для соло-разработки, а не готовая методика для любой команды.
+**English** · [Русский](README.ru.md)
 
-## Версия 4.0: доработка по реестру проблем
+**Version 4.9** · December 23, 2026 · [rules](en/ENGINEERING.md) · [roles](en/AGENTS.md) · [what changed](en/CHANGES.md)
 
-3.1 (редакция от 28.09.2026) работала два месяца на реальных задачах. За это время в реестре проблем накопилось 11 открытых карточек с 23 повторами, а разбор показал, что правила в основном были, но не исполнялись: процесс стал слишком длинным, проверяющие сверяли отчёты, а не то, что видит владелец, и владелец первым находил ошибки после выпуска.
+![Production process flow: Discovery, Pre-Challenge, DoR, Delivery, Challenge, DoD, Rollout, Closure, lessons learned. Claude reviews Pre-Challenge and Challenge first, then Codex, up to 4 rounds. Four points where I decide are outlined: start, DoR, DoD and lessons learned.](img/process-en.png)
 
-4.0 — не новый процесс, а доработка 3.1: те же фазы, роли и термины. Что изменилось:
+Hi everyone! I'm Sergey Parshikov, and I'm in charge of developing the online bank for business clients at Alfa-Bank. I have a fairly broad background in IT: before that I worked at Sber, VK and Yandex, building corporate services and services with large numbers of users.
 
-- любая работа — поручение, задача, эпик или проект — получает подходящий по размеру цикл; режимов «пользовательский/инженерный» больше нет;
-- brainstorming — первый обязательный шаг, до выбора решения;
-- доклады DoR, DoD и итог закрытия готовит Product Owner по шаблонам языком пользователя; руководитель процесса проверяет текст до отправки;
-- перед Challenge основной агент сам проходит шаги приёмки на компьютере и телефоне; Product Owner повторяет их со снимками; владелец смотрит проверочную версию до выпуска, а не после;
-- роли вызываются по затронутому; CTO убирает лишние тесты и код и в Closure проверяет порядок репозитория: ветка слита, рабочие копии удалены;
-- уровень рассуждений и skills назначены по фазам;
-- редкие случаи вынесены в [ENGINEERING-REFERENCE.md](ENGINEERING-REFERENCE.md); текст, который агент читает в каждой задаче, короче на четверть.
+These days I'm hooked on AI and I've decided to publish my work on GitHub. I hope you find it useful.
 
-Полный перечень из 44 изменений с ответом «было → стало» по каждой проблеме реестра — [AUDIT-3.1-4.0.md](AUDIT-3.1-4.0.md). 4.0 принята как действующая 16.11.2026 и не проверена пилотом: эффективность измеряется на первых работах.
+This is my production process. The latest version, 4.9, is built for two models working together. Mine are Claude and Codex. But I think it's also a brilliant fit if you give the hard stuff to an expensive Western model and the routine work to a free local one.
 
-[Скачать актуальную редакцию 4.5](https://github.com/0xParshikov/Product-Development-Process-by-0xParshikov/archive/refs/heads/main.zip) · [Открыть актуальные файлы](https://github.com/0xParshikov/Product-Development-Process-by-0xParshikov)
+The goal is simple: get a finished version of the product without signing off on every little thing. My first attempts at vibe coding, where you hand something to an agent and add "make no mistakes", got me nowhere. The agent kept asking for interim approvals and used me as a live tester. So I started building up an AI production process, bringing regular corporate development experience into an AI ecosystem (sorry, I still can't bring myself to say the word "harness", and I still don't know if I'm using it right).
 
-В выпуск входят [AGENTS.md](AGENTS.md) с правилами взаимодействия и ответственностью ролей, [ENGINEERING.md](ENGINEERING.md) с циклом работы, [ENGINEERING-REFERENCE.md](ENGINEERING-REFERENCE.md) с редкими случаями и [manifest.json](manifest.json) с контрольными суммами.
+I'll admit this isn't the cheapest flow, but my time costs more. I'm ready to pay for a couple of extra rounds to get a finished version.
 
-## Как процесс менялся
+I dropped skills like Superpowers completely. Anthropic says so itself [in the Fable 5 guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5): skills written for earlier models are often too prescriptive and can make the output worse. Models have become so good that instructions like that only hold them back. I also checked my own history: some skills never got called, others got called in the wrong places. They just burned tokens.
 
-Каждая версия добавляла контроль там, где предыдущей не хватало. Даты показывают фиксацию правил, а не их применение в каждой задаче.
+My process grows out of practice. It's not copied from the internet and it's not someone else's harness.
 
-| Версия | Дата | Что изменилось |
-| --- | --- | --- |
-| 1.0 | 26.08.2026 | Первый управляемый путь от идеи до выпуска. |
-| 2.0 | 02.09.2026 | Контрольные точки и границы доказательств. |
-| 2.1 | 04.09.2026 | Роли, восемь фаз и автономная Delivery. |
-| 2.2 | 05.09.2026 | EPIC-000, проверка и работа над ошибками. |
-| 2.3 → 2.3.1 | 10.09.2026 | Superpowers, независимые роли и первый публичный пилот. |
-| 2.4 | 12.09.2026 | Проект отделён от эпика; новый эксперимент. |
-| 2.4.1 | 14.09.2026 | Учёт багов и четыре показателя; превосходство не доказано. |
-| 2.4.2 | 17.09.2026 | Общие документы, пределы циклов и доклад DoD до выпуска. |
-| 2.4.3 | 19.09.2026 | Ответственность основного агента и разбор разногласий ролей. |
-| 2.4.4 | 19.09.2026 | Автор архитектурного дизайна и независимая проверка CTO. |
-| 3.0 | 22.09.2026 | Полная сборка в Dev, независимые приёмщики, обязательное упрощение и ограничение проверок периметром изменения. |
-| 3.1 | 28.09.2026 | Самостоятельная задача, автономный режим, переименование чата, исправление перед DoR. |
-| 4.0 | 16.11.2026 | Типы работы вместо режимов, обязательный brainstorming, доклады языком пользователя, самопроверка до Challenge, роли по затронутому, порядок репозитория, справочник редких случаев. |
-| 4.1 | 16.11.2026 | Уроки перевода проектов: проверка файлов вне Git перед удалением копии, сверка решений владельца при чистке PROJECT, `[CLOSED]` для поручений. Подробно — [CHANGES-4.0-4.1.md](CHANGES-4.0-4.1.md). |
-| 4.2 | 16.11.2026 | Разработка и проверка — в существующем Dev проекта, без отдельных адресов и стеков; Rollout переносит проверенную версию в целевой контур. Подробно — [CHANGES-4.1-4.2.md](CHANGES-4.1-4.2.md). |
-| 4.3 | 17.11.2026 | Короткие шаблоны DoR, DoD, итога и разбора ошибок; уровень для следующей фазы; после сбоя выпуска команда сама восстанавливает и приходит с новым DoD; префикс чата — каждый шаг цикла. Подробно — [CHANGES-4.2-4.3.md](CHANGES-4.2-4.3.md). |
-| 4.4 | 17.11.2026 | Меньше расход токенов: агент читает только нужное из документов проекта, закрытая работа уходит из PROJECT ссылкой, в задаче нет лишних проверяющих Superpowers, роли после DoR — новые субагенты. Подробно — [CHANGES-4.3-4.4.md](CHANGES-4.3-4.4.md). |
-| **4.5** | **21.11.2026** | **Ошибки находит команда, а не владелец: проверка на Dev и настоящих сервисах, владельцу — только его устройство и личный вход. Доклады в Markdown, один итог в конце. Без списков багов, файлов отчётов, журналов и показателей; руководитель процесса упразднён; задача — без Pre-Challenge. Подробно — [CHANGES-4.4-4.5.md](CHANGES-4.4-4.5.md).** |
+## 4 points where I step in as the customer
 
-## От задачи до выпуска
+1. **Start.** The process helps me size up the problem:
+   - **Errand** - a small self-contained job with no complex logic and no change to your own product.
+   - **Task** - one story.
+   - **Epic** - a group of 2-7 stories.
+   - **Project** - many epics.
+2. **DoR, Definition of Ready.** We agree on what the result looks like: how we'll know we got what we wanted. I made [a special template](en/AGENTS.md#product-owner) for this, and an independent Product Owner role fills it in.
+3. **DoD, Definition of Done.** A report from the same Product Owner: how it turned out, what differs from the plan and what the risks are. After that I approve the release.
+4. **Lessons learned.** Once it's shipped, I accept the outcome and improve the process itself.
 
-Масштаб определяет цикл. **Поручение** не меняет продукт — данные, анализ, уборка, документы — и идёт без фаз и ролей. **Задача** — одна пользовательская история, **эпик** — от двух до семи, **проект** — несколько эпиков. Эпик проходит полный цикл, задача — тот же цикл без Pre-Challenge.
+## The core: Discovery, Delivery, Rollout
 
-```mermaid
-flowchart LR
-    D[Discovery] --> P[Pre-Challenge] --> R{DoR}
-    R -- согласован --> L[Delivery]
-    R -- исправления --> D
-    L --> C[Challenge]
-    C -- исправления --> L
-    C --> O{DoD}
-    O -- отрицательный --> D
-    O -- положительный и разрешение владельца --> U[Rollout]
-    U --> Z[Closure]
-    U -- сбой после восстановления --> L
-```
+Copied straight from enterprise development.
 
-**DoR** фиксирует согласованные границы до реализации. В **Challenge** роли проверяют результат по своим областям; замечания возвращают работу в Delivery. **DoD** предъявляет владельцу подтверждённое и незавершённое до публикации. После разрешения следует **Rollout** — выпуск проверенной версии, затем **Closure**: уборка, разбор ошибок и один итог владельцу. У EPIC-000 свой короткий цикл: Project Discovery → Project Challenge → DoR проекта → Closure. Подробные условия переходов и возвратов находятся в [ENGINEERING.md](ENGINEERING.md).
+- **Discovery.** We work out the requirements and build prototypes. Effort goes up to Extra High: everything needs thinking through.
+- **Delivery.** Development. Plain High is enough here.
+- **Rollout.** A mandatory phase that the community unfairly ignores. The agent has files that say what runs where and how to ship to dev and production, check it and roll it back. More on them below.
+- **Closure.** We clean up loose ends: worktrees, merged branches, temporary files, old versions on the servers. We check the docs against reality. Everyone suffers from this mess.
 
-## Один владелец. Пять независимых ролей
+## Digital employees (AI avatars)
 
-| Роль | За что отвечает |
-| --- | --- |
-| Product Owner | Собирает истории и критерии, проверяет результат по пути пользователя. |
-| CTO | Требует простого технического решения и независимо проверяет архитектуру. |
-| Дизайн-директор | Сверяет интерфейс и текст с согласованным образцом. |
-| Главный администратор | Проверяет доступ, запуск, состояние и восстановление. |
-| CyberSec | Проверяет данные, доступы, секреты и состав публикации. |
+A special flow that saves me from small interim approvals and checks and gets me a solid, reviewed result straight away. The agent used to make me check every little thing, and the result was still half-baked. Now my digital avatars handle acceptance:
 
-Роли не принимают решение вместо владельца и не проверяют собственную работу. Их точные полномочия описаны в [AGENTS.md](AGENTS.md).
+- **CTO.** Looks online for ready-made solutions, votes against custom code and demands that things get simpler.
+- **Art Director.** Meticulously compares the build with the prototype and the design system. In the rules this role is called Design Director.
+- **Admin.** Makes sure none of this falls over later.
+- **CyberSec.** Checks secrets, access and leaks.
+- **Product Owner.** Accepts the result strictly against the user stories.
 
-## Карта документов
+Each has [its own principles and rules](en/AGENTS.md), so take them and use them. There are fewer avatars now: 8 became 5.
 
-Общие правила живут в Платформе; цель и критерии — в проекте; детали реализации и доказательства — в текущем эпике.
+## The main trick: making different models butt heads
 
-| Уровень | Основные файлы | Назначение |
-| --- | --- | --- |
-| Платформа | `AGENTS.md`, `ENGINEERING.md`, `ENGINEERING-REFERENCE.md` | Роли, цикл работы и редкие случаи. Эти три файла опубликованы здесь. |
-| Платформа | `ARCHITECTURE.md`, `NETWORK.md`, `DEPLOYMENTS.json`, `RISKS.md` и другие | Архитектура, размещение и рабочие реестры конкретной системы. В этот выпуск не входят. |
-| Проект | `README.md`, `PROJECT.md`, `ROADMAP.md` | Работающие возможности, истории, решения владельца и порядок эпиков. |
-| Работа | Документы проектирования и план реализации по Superpowers | Решение, план и ссылки из `PROJECT.md`. |
+I came up with it because the limits on my $200 Claude plan always ran out early, while I never managed to use up my ChatGPT subscription. I ended up learning how to run independent acceptance with different models. It's a powerful thing: sometimes they agree, and sometimes they don't.
 
-Файлы связаны назначением, а не выстроены в очередь. Новые документы появляются по мере необходимости; исторические снимки остаются в Git.
+1. You take, say, an epic and pick the main developer, for example Claude. It hands part of the work to Codex through GitHub.
+2. Claude designs or codes and says: all done, come and accept it.
+3. The avatars, run by Claude, charge into the work and give the developer hell. The developer makes a batch of fixes.
+4. Same again, but now with Codex in command.
+5. Blockers left? One more trip around the loop.
 
-## «Маяк»: проверка изменений процесса
+What I see in the end is a DoR that has been through up to 4 rounds of challenge. Same for the DoD.
 
-В лаборатории одну задачу проводят по двум версиям правил в изоляции, затем сравнивают результаты и следы работы. Смотрят на четыре показателя: **срок** до результата, **расход** токенов и известных затрат, **качество** по дефектам и переделкам, **прерывания** из-за незапланированного вмешательства владельца.
+## Order in the development setup
 
-Проект показал, что синтетическая проверка отдельных механизмов не подтверждает пригодность полного решения. Поэтому 3.0 проводит Challenge на полной сборке. Отдельный пилот не доказывает, что версия процесса универсально лучше или подойдёт полноценной команде. [Подробнее о лаборатории и пилотах](https://0xexqui.com/process/#mayak).
+At first AI gets you all fired up and makes you feel like God. Then after a while you realize you're surrounded by tons of garbage. Disks fill up, everything is stuck in endless branches. And for someone like me, who doesn't do release engineering by hand, none of it makes any sense. So I had to put things in order.
 
-## Как использовать комплект
+I hope my ideas, principles and approaches help you organize your workspace too, so that your development setup looks less like a dump and more like something structured.
 
-1. Прочитайте `AGENTS.md` и `ENGINEERING.md` вместе.
-2. Замените `<PLATFORM_ROOT>` на корень своей Платформы и подготовьте документы своего проекта, перечисленные в `ENGINEERING.md`.
-3. Подключите правила к своему AI-инструменту. Навыки Superpowers устанавливаются отдельно.
-4. Соотнесите проверки, документы и права доступа со своей средой: архитектура, сеть, рабочие реестры и правила интерфейса 0xExqui.OS не входят в этот комплект.
+**Files the agent can't ship anything without**
 
-Публичная копия сохраняет правила версии 4.5. В ней заменён локальный путь Платформы; внутренние документы и реестры не публикуются. Исходные контрольные суммы и перечень изменений указаны в [manifest.json](manifest.json).
+- **NETWORK.** A map of the network and the release rules: which domain lives on which server, what's open to everyone and what's only for me, how to ship and check.
+- **ARCHITECTURE.** How everything is set up and what may run where. A personal app won't end up in the public environment, however much the agent wants it to.
+- **DEPLOYMENTS.** The register: what runs where and which version.
+
+**Files that keep us from making the same mistake twice**
+
+- **RISKS.** The risk register. A huge topic, built very tightly into the whole production process. From what I see, the people who got hooked on vibe coding have never lived in the world of real cyber threats. And 2027-28 will be the years of private data leaks. I'm a little paranoid and I take risk management seriously. Maybe even more seriously than in real life.
+- **PROCESS-ISSUES.** Screw-ups in the process itself. Very handy when you're running 10 chats in parallel and realize your process is messing up. I keep asking: why didn't you do this, why did you ignore it? We log everything in a single file, and every so often I rebuild the process.
+
+  There's a flip side. My process started at 1,500 words and then grew to 6,300. And 6,300 is too much. It didn't stick in Claude's and Codex's memory, and they started skipping steps. Now it's 4,300. All counts are for the Russian text.
+- **PROJECT and ROADMAP.** Every project has its own: what we decided, what we're doing now, what comes later.
+
+There's one rule: everything is written down in exactly one place. We replace what's outdated, and Git remembers the history.
+
+**How it works technically**
+
+- **Git.** Every piece of work gets its own branch and its own worktree. Claude and Codex don't trample over the same files.
+- **GitHub.** I used to run my own internal Git, but I moved to GitHub. A paid plan costs next to nothing. Nothing new here for engineers. But if you've suddenly started feeling like a developer, as I have, it's very useful to see how it all works: what a merge is, what a pull request is and so on. At least you'll speak the same language as your dev team.
+- **Podman.** It's like Docker. Every app sits in its own little box, a container, with everything it needs to run. If one goes down, the rest keep running. The difference: Docker usually has one main service running with admin rights, while Podman does without one, and the containers run under a regular user. If someone hacks an app, they don't get the whole server that easily.
+- **3 environments, just like in enterprise.** Dev for development, Private for personal apps, Public for websites.
+
+I won't publish the files themselves: my whole network is in there. But the rules for working with them are [in the process](en/ENGINEERING.md).
+
+## Download it, dig in
+
+1. Copy the files from the [`en`](en) folder to wherever your projects live.
+2. Replace `<PLATFORM_ROOT>` in them with the path to the folder you copied them to.
+3. In each project's `AGENTS.md`, write "Read the shared AGENTS.md and ENGINEERING.md before starting work" and give the path to them. For Claude Code, add "Read AGENTS.md before starting work" to `CLAUDE.md`.
+4. The rules mention files that aren't in the folder: `NETWORK`, `ARCHITECTURE`, `DEPLOYMENTS`, `RISKS`, `PROCESS-ISSUES`, `WORKSPACES`, `SERVER-RULES`, `DESIGN_UI`, `TONE-OF-VOICE`. Write your own or remove the mentions. Every project also needs its own `PROJECT` and `ROADMAP`.
+
+Important: this is a process for solo development. You can't just hand it to a team as is.
+
+I work in Russian; the `en` folder is a complete English edition of the same rules.
+
+Sergey Parshikov: [Telegram](https://t.me/OxParshikov) and [website](https://0xexqui.com/) (both in Russian) · [YouTube](https://www.youtube.com/@0xParshikov). Use and change these texts freely, with credit to the author: [CC BY 4.0](LICENSE).
