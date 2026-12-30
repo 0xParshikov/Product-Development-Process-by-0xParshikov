@@ -1,0 +1,23 @@
+# Codex opens the screens itself: the browser and the site on 127.0.0.1 run inside its sandbox.
+# The internet, the machine's own sites and its sockets in /run (containers, systemd) are closed.
+# Copy into ~/.codex/config.toml of the account Codex runs under; default_permissions goes before the first section:
+# without it Codex does not start with such a profile. Call Codex without -s and without -c sandbox_mode: they cancel the profile.
+# After copying, check: codex sandbox curl -sk -m5 -o /dev/null -w '%{http_code}' --noproxy '*' https://1.1.1.1/
+# — it must be 000, and without “codex sandbox” a different number. Tested under claude on 0.172.0, 0.177.4 and 0.180.0; under another account — CyberSec first.
+
+default_permissions = "ekrany"
+
+[features]
+network_proxy = true   # the only lock on the network: without it the internet and the machine's services are open, while the browser works as usual
+
+[permissions.ekrany]
+extends = ":workspace"
+
+[permissions.ekrany.filesystem]
+"/run" = "deny"
+
+[permissions.ekrany.network]
+enabled = true
+mode = "limited"
+# Do not add addresses to domains: with 127.0.0.1 there, Codex reaches the machine's sites through its own proxy.
+dangerously_allow_all_unix_sockets = true   # needed by /usr/bin/chromium; this account's sockets outside /run stay reachable

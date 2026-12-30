@@ -2,7 +2,7 @@
 
 **English** · [Русский](README.ru.md)
 
-**Version 4.9** · December 23, 2026 · [rules](en/ENGINEERING.md) · [roles](en/AGENTS.md) · [what changed](en/CHANGES.md)
+**Version 4.10** · December 30, 2026 · [rules](en/ENGINEERING.md) · [roles](en/AGENTS.md) · [what changed](en/CHANGES.md)
 
 ![Production process flow: Discovery, Pre-Challenge, DoR, Delivery, Challenge, DoD, Rollout, Closure, lessons learned. Claude reviews Pre-Challenge and Challenge first, then Codex, up to 4 rounds. Four points where I decide are outlined: start, DoR, DoD and lessons learned.](img/process-en.png)
 
@@ -10,7 +10,7 @@ Hi everyone! I'm Sergey Parshikov, and I'm in charge of developing the online ba
 
 These days I'm hooked on AI and I've decided to publish my work on GitHub. I hope you find it useful.
 
-This is my production process. The latest version, 4.9, is built for two models working together. Mine are Claude and Codex. But I think it's also a brilliant fit if you give the hard stuff to an expensive Western model and the routine work to a free local one.
+This is my production process. The latest version, 4.10, is built for two models working together. Mine are Claude and Codex. But I think it's also a brilliant fit if you give the hard stuff to an expensive Western model and the routine work to a free local one.
 
 The goal is simple: get a finished version of the product without signing off on every little thing. My first attempts at vibe coding, where you hand something to an agent and add "make no mistakes", got me nowhere. The agent kept asking for interim approvals and used me as a live tester. So I started building up an AI production process, bringing regular corporate development experience into an AI ecosystem (sorry, I still can't bring myself to say the word "harness", and I still don't know if I'm using it right).
 
@@ -81,7 +81,7 @@ I hope my ideas, principles and approaches help you organize your workspace too,
 - **RISKS.** The risk register. A huge topic, built very tightly into the whole production process. From what I see, the people who got hooked on vibe coding have never lived in the world of real cyber threats. And 2027-28 will be the years of private data leaks. I'm a little paranoid and I take risk management seriously. Maybe even more seriously than in real life.
 - **PROCESS-ISSUES.** Screw-ups in the process itself. Very handy when you're running 10 chats in parallel and realize your process is messing up. I keep asking: why didn't you do this, why did you ignore it? We log everything in a single file, and every so often I rebuild the process.
 
-  There's a flip side. My process started at 1,500 words and then grew to 6,300. And 6,300 is too much. It didn't stick in Claude's and Codex's memory, and they started skipping steps. Now it's 4,300. All counts are for the Russian text.
+  There's a flip side. My process started at 1,500 words and then grew to 6,300. And 6,300 is too much. It didn't stick in Claude's and Codex's memory, and they started skipping steps. Now it's 4,400. All counts are for the Russian text.
 - **PROJECT and ROADMAP.** Every project has its own: what we decided, what we're doing now, what comes later.
 
 There's one rule: everything is written down in exactly one place. We replace what's outdated, and Git remembers the history.

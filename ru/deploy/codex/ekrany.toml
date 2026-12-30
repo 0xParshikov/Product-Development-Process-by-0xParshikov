@@ -1,0 +1,23 @@
+# Codex сам открывает экраны: браузер и сайт на 127.0.0.1 работают внутри его песочницы.
+# Интернет, сайты самой машины и её сокеты в /run (контейнеры, systemd) закрыты.
+# Перенести в ~/.codex/config.toml учётки, под которой работает Codex; default_permissions — до первого раздела:
+# без него Codex с таким профилем не запускается. Вызывать Codex без -s и без -c sandbox_mode: они профиль отменяют.
+# После переноса проверить: codex sandbox curl -sk -m5 -o /dev/null -w '%{http_code}' --noproxy '*' https://1.1.1.1/
+# — должно быть 000, а без «codex sandbox» — другое число. Проверено под claude на 0.172.0, 0.177.4 и 0.180.0; под другой учёткой — сначала CyberSec.
+
+default_permissions = "ekrany"
+
+[features]
+network_proxy = true   # единственный замок сети: без неё открыты интернет и службы машины, а браузер работает как обычно
+
+[permissions.ekrany]
+extends = ":workspace"
+
+[permissions.ekrany.filesystem]
+"/run" = "deny"
+
+[permissions.ekrany.network]
+enabled = true
+mode = "limited"
+# Адреса в domains не добавлять: с 127.0.0.1 там Codex через свой прокси достаёт сайты машины.
+dangerously_allow_all_unix_sockets = true   # нужно /usr/bin/chromium; сокеты этой же учётки вне /run остаются доступны

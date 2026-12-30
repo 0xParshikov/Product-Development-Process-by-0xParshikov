@@ -1,6 +1,6 @@
-# 0xExqui.OS Production Process 4.9
+# 0xExqui.OS Production Process 4.10
 
-Revision of December 23, 2026. “The Process” means this process; “the agent” is whoever is running the work: Claude Code or Codex. Rare cases are in the [reference](ENGINEERING-REFERENCE.md): read a section when its case comes up. If a skill or a tool prompt says otherwise, the Process wins.
+Revision of December 30, 2026. “The Process” means this process; “the agent” is whoever is running the work: Claude Code or Codex. Rare cases are in the [reference](ENGINEERING-REFERENCE.md): read a section when its case comes up. If a skill or a tool prompt says otherwise, the Process wins.
 
 ## Work and cycle
 
@@ -35,7 +35,7 @@ A task has no Pre-Challenge: the plan is checked once by the CTO and the roles w
 
 **The agent** runs the work until it is closed. The agent stops for approval, at the owner's request or at an obstacle it cannot remove, and says what is needed to continue. If one tool fails, the rest of the work goes on. If the agent stepped outside the scope or touched something that belongs to others, it tells the owner right away. Questions to the owner, data, servers and the release always stay with the agent.
 
-**Designer and developer** — Claude or Codex: the owner picks the first together with the type, and the second before the DoR, on the agent's recommendation. The designer compares solutions and writes the stories and the plan; the developer writes the code and the tests. The agent gives the other model its assignment without the owner's real data and reviews each step before accepting it: reads the changes, runs the tests, checks them against the plan and the Process, and sends back whatever it does not accept, with comments.
+**Designer and developer** — Claude or Codex: the owner picks the first together with the type, and the second before the DoR, on the agent's recommendation. The designer compares solutions and writes the stories and the plan; the developer writes the code and the tests. The agent gives the other model its assignment without the owner's real data and reviews each step before accepting it: reads the changes, runs the tests, checks them against the plan and the Process, and sends back whatever it does not accept, with comments. Before calling Codex, read “Codex” in the reference: it opens the screens itself.
 
 **Roles** from AGENTS.md are performed by separate subagents that neither designed nor wrote this work. They receive the version, the requirements and the evidence, and in a repeat review also the previous blockers and the changes, but not the conversation history; they do not talk to the owner and do not start subagents of their own. No more than three subagents work at the same time, counting Codex.
 
@@ -82,6 +82,7 @@ A comment from the owner on the DoR is addressed with a targeted change: the aff
 - **Dev.** After “DoR approved” the agent updates the app on Dev without asking: NETWORK.md, “Releasing apps”. If Dev is the final destination, only a version that passed its tests is installed. If it breaks, restore the previous one immediately. Other environments do not change before the Rollout. People will notice only what is named in the DoR.
 - **Data.** Checks do not delete or overwrite real data in any environment; an update changes it only as agreed in the DoR. Tests, documents, reports and Git contain only made-up data: the project has one test database that reproduces the owner's situations.
 - **Code.** First reuse, simplify or delete, and only then add. A speedup is confirmed by measurement. The last step is deleting the old code.
+- **Building on GitHub** — for everything we develop. The finished version is built once — after the tests and a trial run on the development machine. Fixes after a round or after the owner's comments are combined into one new build. Mac and Windows builds are rare, several changes at a time.
 - **Tests** are written before the code: one per criterion and one per bug found; unnecessary ones are deleted. A failing test gets fixed; only an unneeded one may be deleted, and disabling is not allowed. All of them pass before the Challenge.
 
 Before the Challenge the agent checks the complete build — tests, startup, integrations — and goes through the check steps from the DoR. Work does not go into the Challenge with a known defect unless the owner has decided to leave it.

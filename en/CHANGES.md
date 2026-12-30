@@ -1,6 +1,13 @@
 # What changed
 
-The previous publication was version 4.5. Here are the four steps since then and the history of all versions. Earlier texts and detailed change lists, in Russian, are under the [v4.5 tag](https://github.com/0xParshikov/Product-Development-Process-by-0xParshikov/tree/v4.5).
+The previous publication was version 4.9. Here are all the steps since 4.5 and the history of versions. Earlier texts are under the tags [v4.9](https://github.com/0xParshikov/Product-Development-Process-by-0xParshikov/tree/v4.9) and [v4.5](https://github.com/0xParshikov/Product-Development-Process-by-0xParshikov/tree/v4.5) (in Russian).
+
+## 4.9 → 4.10 · December 30, 2026
+
+- **Codex opens the screens itself.** Its sandbox used to keep it from starting a browser: Codex drew blind, and Claude brought it the screenshots. Now, while designing and developing, it starts the site itself, checks it at phone and desktop size and fixes it.
+- **How to turn it on.** Copy the setting from [ekrany.toml](deploy/codex/ekrany.toml) into `~/.codex/config.toml` and call Codex without `-s` and `sandbox_mode`: they cancel it. Only a site that Codex itself started, in the same command as the browser, is open to it. The internet and the machine's other sites are closed. After copying, check for yourself: an outside address and a site started on the machine without Codex must not open from its sandbox.
+- **The limit of the setting.** It is for Linux and closes the machine's services in `/run`. Sockets outside `/run` stay open, for example Docker Desktop in the home folder. Run Codex under an account that has no such services.
+- **Build on GitHub once.** The finished version is built after the tests and a trial run, and fixes are combined into one new build. If you build every change, the monthly limit runs out quickly.
 
 ## 4.8 → 4.9 · December 23, 2026
 
@@ -67,4 +74,5 @@ The main goal was to cut: the three files became a third shorter, from 6,316 to 
 | 4.6 | Nov 27, 2026 | The result is saved in the repository, temporary things are deleted |
 | 4.7 | Nov 30, 2026 | The agent makes technical decisions, unfinished work is named, rules for GitHub |
 | 4.8 | Dec 22, 2026 | A third shorter, two models review in turn, no Superpowers |
-| **4.9** | **Dec 23, 2026** | **Type of work in mid-conversation, updating off-the-shelf software in place without a DoR** |
+| 4.9 | Dec 23, 2026 | Type of work in mid-conversation, updating off-the-shelf software in place without a DoR |
+| **4.10** | **Dec 30, 2026** | **Codex opens the screens itself, build on GitHub once** |

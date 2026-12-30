@@ -56,8 +56,9 @@ If a release may interrupt the agent itself, it is performed by the server's sta
 
 ## Codex
 
-It is called with `codex exec` on Dev; the owner sets the model, the level and the version. Besides design, development and reviews, it makes graphics and screenshots.
+It is called with `codex exec` on Dev; the owner sets the model, the level and the version. Besides design, development and reviews, it makes graphics.
 
+- **Screens:** while designing and developing, Codex itself starts the site, opens it in a browser at phone and desktop size, looks at it and fixes it; the agent does not bring it screenshots. This is turned on by the Platform's `deploy/codex/ekrany.toml`; call Codex without `-s` and `sandbox_mode` — they cancel the setting. Only a site that Codex itself started, in the same command as the browser, is open to it; the internet and the Dev addresses are closed, so in the Challenge the agent passes on the evidence from Dev. If a screen does not open, restore this setting before starting work, without widening it.
 - **Developer:** one call is one step of the plan: requirements, a list of files, tests. The agent makes the commit after accepting the step and states that Codex wrote the code.
 - **The second model is unavailable:** the agent asks the owner whether to wait for it or to review with separate subagents of the model running the work; the substitution is named in the DoR and the DoD. For a small fix such a subagent does the review without asking, and the line to the owner says so.
 
